@@ -1,0 +1,1011 @@
+Q1.
+
+Answer: B
+
+
+Q2.
+
+Output / Result: 3:2
+
+Explanation: Integer division 17 / 5 drops the decimal part and gives 3 while the remainder operator 17 % 5 gives the leftover value 2
+
+
+
+Q3.
+
+Answer: C
+
+
+
+
+Q4.
+
+Output / Result: 6 10
+
+Explanation: Postfix (x++) uses the current value of x (4) first then adds 1 (so x becomes 5). Prefix (++x) adds 1 first (so x becomes 6) then uses the new value (6). So y = 4 + 6 = 10 and x = 6
+
+
+
+
+
+Q5.
+
+Cause: nextInt() reads the number only and leaves the newline character (\n) in the input buffer, so the following nextLine() reads that leftover newline immediately and skips the name
+
+Fix: Add an extra scanner.nextLine(); after nextInt() to consume the newline:
+
+int age = scanner.nextInt();
+scanner.nextLine();
+String name = scanner.nextLine();
+
+
+
+
+
+Q6.
+
+Answer: B   
+
+
+
+
+
+
+
+
+
+Q7.
+
+Output / Result:
+
+true
+false
+true
+
+
+Explanation: s1 and s2 point to the same literal object inside the String Pool, so s1 == s2 is true. s3 is created using new in the regular heap memory with a different reference, so s1 == s3 is false. equals() compares the actual text content, so s1.equals(s3) is true
+
+
+
+
+
+
+
+
+
+Q8.
+
+Answer: C
+
+
+
+
+
+
+
+Q9.
+
+public static boolean isPalindrome(String str) {
+    if (str == null) return false;
+    String clean = str.trim().toLowerCase();
+    int left = 0;
+    int right = clean.length() - 1;
+    while (left < right) {
+        if (clean.charAt(left) != clean.charAt(right)) {
+            return false;
+        }
+        left++;
+        right--;
+    }
+    return true;
+}
+
+
+
+
+
+
+
+Q10.
+
+Answer: C
+
+
+
+
+
+
+Q11.
+
+Output / Result: 0,7,3
+
+Explanation: When a new int array is created, Java automatically fills all uninitialized elements with the default value 0. So values[0] is 0, values[1] was set to 7, and values.length is 3
+
+
+
+
+
+Q12.
+
+Explanation:
+
+Primitive: A copy of the actual value is passed, so changing it inside the method does not affect the original variable.
+
+Object Reference / Array: A copy of the memory address (reference) is passed, not the actual object. Because both references point to the same object in memory, modifying the object's fields or array elements inside the method will be visible to the caller
+
+Example:
+
+void changeFirst(int[] arr) {
+    arr[0] = 99;
+}
+
+
+
+
+
+
+
+Q13.
+
+Answer: C
+
+
+
+
+
+
+
+
+Q14.
+
+Why it fails: Java only creates a default no-argument constructor if the class has no constructors at all. Once you define a parameterized constructor, the compiler stops generating the default one.
+
+Fix: Explicitly write a no-argument constructor inside the class:
+
+public User() {}
+public User(String name) { this.name = name; }
+
+
+
+
+Q15.
+
+Answer: B
+
+
+
+
+
+
+
+
+Q16.
+
+Overloading: Having multiple methods in the same class with the same name but different parameter lists. It is resolved at compile time and represents static (compile-time) polymorphism.
+
+Overriding: A subclass provides its own implementation for a method already defined in its parent class with the exact same signature. It is resolved at runtime based on the actual object type and represents dynamic (runtime) polymorphism.
+
+
+
+
+
+Q17.
+
+Output / Result: Cat
+
+Explanation: Even though the reference type is Animal, the actual object created in memory is Cat. Because sound() is overridden, Java decides which version to call at runtime based on the actual object type (runtime polymorphism).
+
+
+
+
+
+
+Q18.
+
+Answer: C
+
+
+
+
+Q19.
+
+When to use composition: Composition is better when there is a "has-a" relationship instead of a strict "is-a" relationship, or when you want to reuse code and change behavior easily at runtime.
+
+Example: A Car has an Engine (instead of Car extending Engine).
+
+Risk of deep inheritance: Deep inheritance makes classes tightly coupled; any change in a parent class can unexpectedly break child classes, making the code hard to maintain and debug.
+
+
+
+
+
+
+Q20.
+
+Answer: B
+
+
+
+
+
+
+Q21.
+
+Output / Result: Throws ConcurrentModificationException at runtime.
+
+Explanation: Modifying a collection directly using names.remove() while iterating over it with a for-each loop invalidates the internal iterator, causing Java to fail immediately with ConcurrentModificationException
+
+
+
+
+
+Q22.
+
+Indexed access: ArrayList is fast ($O(1)$) because it uses a backing array; LinkedList is slow ($O(n)$) because it must traverse nodes one by one.Insertion/removal in the middle: ArrayList is slow ($O(n)$) because it has to shift remaining elements; LinkedList is fast ($O(1)$) once the target node position is found because it only updates node pointers.Typical use cases: Use ArrayList for frequent reading/searching by index (most cases); use LinkedList when frequently adding or removing items from the ends or middle without random index lookups.
+
+
+
+
+
+Q23.
+
+Answer: B
+
+
+
+
+Q24.
+
+Missing contract: TreeSet needs a way to sort elements, so Employee is missing a comparison contract (Comparable or a Comparator), which causes a ClassCastException at runtime.
+
+Two valid ways:
+
+Have Employee implement Comparable<Employee> and override compareTo().
+
+Pass a custom Comparator<Employee> to the TreeSet constructor (e.g., new TreeSet<>(Comparator.comparing(Employee::getId)))
+
+
+
+
+
+
+
+
+
+Q25.
+
+Answer: A
+
+
+
+
+
+
+
+Q26.
+
+Why it does not override: To override Object.equals(Object), the method signature must match exact parameter types (Object). Declaring equals(Person other) has a different parameter type, so it overloads the method instead of overriding it.
+
+Collection behavior: Collections like ArrayList.contains() or HashSet call Object.equals(Object) internally. Because it wasn't overridden, Java falls back to the default Object.equals (which checks memory references ==), causing two different Person objects with identical data to be treated as unequal or stored as duplicates
+
+
+
+
+
+Q27.
+
+Answer: C
+
+
+
+
+Q28.
+
+Why: IOException is a subclass of Exception. Catching Exception first handles all exceptions, making the IOException catch block unreachable, which causes a compile-time error.
+
+Fix: Put the more specific exception (IOException) before the general one (Exception):
+
+try {
+    
+} catch (IOException e) {
+    
+} catch (Exception e) {
+    
+}
+
+
+
+
+
+Q29.
+
+throw vs throws:
+
+throw is used inside a method body to actually throw a single exception object (e.g., throw new Exception();).
+
+throws is used in the method signature to declare that the method might pass exceptions to the caller.
+
+Custom Checked vs Unchecked Exception:
+
+Use a custom checked exception (extends Exception) when the caller is expected to recover from the error or handle it explicitly (e.g., insufficient balance in a transfer).
+
+Use a custom unchecked exception (extends RuntimeException) for programming bugs or invalid inputs that cannot be reasonably recovered from at runtime (e.g., passing a negative age
+
+
+
+
+
+
+
+
+
+Q30.
+
+Answer: C
+
+
+
+
+
+
+
+Q31.
+
+Output / Result: 2
+
+Explanation: filter(n -> n % 2 == 0) and distinct() are intermediate operations that lazily prepare the stream (keeping even numbers 2, 2, 4 and then removing duplicates to leave 2, 4). count() is a terminal operation that triggers execution and returns the number of remaining elements (2)
+
+
+
+
+
+
+Q32.
+
+List<String> names = employees.stream()
+        .filter(e -> e.getSalary() > threshold)
+        .sorted(Comparator.comparingDouble(Employee::getSalary).reversed())
+        .map(Employee::getName)
+        .toList();
+
+
+
+
+
+
+
+Q33.
+
+Purpose: Optional is a container object used to represent a value that may or may not be present, helping avoid NullPointerException without messy null checks.
+
+Methods:
+
+of(val): Creates an Optional with a non-null value (throws NullPointerException if val is null).
+
+ofNullable(val): Creates an Optional that holds the value if non-null, or returns an empty Optional if val is null.
+
+orElse(defaultVal): Returns the stored value if present, otherwise returns defaultVal.
+
+orElseThrow(): Returns the stored value if present, otherwise throws an exception.
+
+ifPresent(consumer): Runs the given action only if a value is present; does nothing if empty.
+
+
+
+
+
+
+
+
+
+Q34.
+
+Design: Create a PaymentStrategy interface with a method like void pay(double amount).
+
+Concrete Strategies: CashPayment, CardPayment, and WalletPayment each implement PaymentStrategy and handle the specific logic for that payment type. Adding a new payment type just means adding a new class without changing existing code.
+
+Context (PaymentService / Checkout): Holds a reference to PaymentStrategy, allows setting/changing it at runtime, and delegates the payment call to strategy.pay(amount) without knowing the internal details.
+
+
+
+
+
+
+
+
+Q35.
+
+Violated Principle: Single Responsibility Principle (SRP), because the class handles three unrelated tasks (file I/O, data validation, and notifications) and therefore has more than one reason to change.
+
+Refactoring: Split it into three separate classes—FileReaderService, DataValidator, and NotificationService—each responsible for one job.
+
+Pattern Use Case:
+
+Singleton: Suitable for a shared database connection manager or application configuration/logger class where only one single instance should exist across the app.
+
+(Or Factory Method: Suitable for creating the right notification sender—Email, SMS, or Push—based on user preference without exposing creation logic)
+
+
+
+
+
+
+
+
+Q36.
+
+Answer: B
+
+
+
+
+Q37.
+
+Error: Oracle does not support AUTO_INCREMENT (that is MySQL syntax); Oracle uses GENERATED AS IDENTITY (or a Sequence) instead. Also, VARCHAR2 is the standard string type in Oracle rather than VARCHAR.
+
+Fix:
+
+CREATE TABLE students (
+    id NUMBER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+    name VARCHAR2(50) NOT NULL
+);
+
+
+
+
+
+
+Q38.
+
+Difference & NULL handling: Both ensure column values are unique, but PRIMARY KEY does not allow NULL values, whereas UNIQUE allows NULL values (in Oracle, multiple NULLs are allowed in a single-column UNIQUE constraint).
+
+Count per table: A table can have only one PRIMARY KEY, while it can have multiple UNIQUE constraints on different columns.
+
+
+
+
+
+Q39.
+
+Answer: C
+
+
+
+
+Q40.
+
+CREATE TABLE students (
+    id NUMBER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+    name VARCHAR2(100) NOT NULL,
+    email VARCHAR2(150) UNIQUE,
+    age NUMBER CHECK (age >= 16)
+);
+
+
+
+
+
+
+
+Q41.
+
+Answer: B
+
+
+
+
+
+
+
+Q42.
+
+Output / Result: 4, 3, 4250
+
+Explanation: COUNT(*) counts all 4 rows (4). COUNT(DISTINCT salary) counts unique salaries 3000, 4000, 6000 (3). AVG(salary) calculates $(3000 + 4000 + 4000 + 6000) / 4 = 17000 / 4 = 4250$.
+
+
+
+
+Q43.
+
+Grouping rule: Every non-aggregated column in the SELECT list must also appear in the GROUP BY clause. Because employee_name is not inside an aggregate function and is missing from GROUP BY, Oracle throws an error (ORA-00979).
+
+Fix: Remove employee_name from the SELECT list:
+
+SELECT department_id, AVG(salary)
+FROM employees
+GROUP BY department_id;
+
+
+
+Q44.
+
+Answer: B
+
+
+
+
+
+Q45.
+
+SELECT department_id, COUNT(*) AS employee_count
+FROM employees
+GROUP BY department_id
+HAVING COUNT(*) > 5
+ORDER BY employee_count DESC;
+
+
+
+Q46.
+
+INNER JOIN: Returns only matching rows between both tables (no unmatched rows retained).
+
+LEFT OUTER JOIN: Returns all matching rows plus all unmatched rows from the left table (with NULLs for right table columns).
+
+RIGHT OUTER JOIN: Returns all matching rows plus all unmatched rows from the right table (with NULLs for left table columns).
+
+FULL OUTER JOIN: Returns all matching rows plus all unmatched rows from both the left and right tables (with NULLs where no match exists).
+
+
+
+
+
+Q47.
+
+SELECT d.department_name, e.employee_name
+FROM departments d
+LEFT JOIN employees e ON d.department_id = e.department_id;
+
+
+
+Q48.
+
+Output / Result: NULL values appear for all right-table columns.
+
+Explanation: COUNT(*) counts all rows in the result, including unmatched rows that have NULLs (so it returns at least 1). COUNT(right_table.primary_key) ignores NULL values, so it returns 0 for unmatched rows.
+
+
+
+Q49.
+
+Answer: A
+
+
+
+
+
+Q50.
+
+SELECT employee_name, salary,
+       CASE
+           WHEN salary >= 10000 THEN 'High'
+           WHEN salary >= 5000 THEN 'Medium'
+           ELSE 'Low'
+       END AS salary_level
+FROM employees;
+
+
+
+
+Q51.
+
+Single-row vs Multiple-row: A single-row subquery returns only one row and uses standard comparison operators (=, >, <, etc.). A multiple-row subquery returns a list of values (more than one row) and requires multi-row operators (IN, ANY, ALL).
+
+Comparison:
+
+IN: Checks if a value matches any value in the list (equivalent to = ANY).
+
+ANY: Returns true if the comparison is true for at least one value in the subquery result (e.g., > ANY means greater than the minimum value).
+
+ALL: Returns true only if the comparison is true for every value in the subquery result (e.g., > ALL means greater than the maximum value).
+
+
+
+
+Q52.
+
+SELECT employee_name, salary
+FROM employees
+WHERE salary > (SELECT AVG(salary) FROM employees);
+
+
+
+Q53.
+
+Problem: The = operator expects a single value. When the subquery returns multiple rows, Oracle throws a runtime error (ORA-01427: single-row subquery returns more than one row).
+
+Fix: Replace = with IN (or = ANY):
+
+WHERE department_id IN (SELECT department_id FROM departments WHERE location_id = 1700)
+
+
+
+
+Q54.
+
+Answer: B
+
+
+
+
+
+
+Q55.
+
+Purpose: DELETE removes entire rows from a table, while UPDATE modifies existing column values in rows.
+
+Role of WHERE & Risk: The WHERE clause filters which specific rows are affected. If WHERE is omitted, every single row in the table will be deleted or updated, causing accidental data loss or corruption.
+
+
+
+
+Q56.
+
+Output / Result: ROLLBACK undoes the first update, restoring both accounts to their original balances before the transaction started.
+
+Explanation: Transaction boundaries group related operations into one atomic unit (all-or-nothing). Without proper boundaries and rollback, money could be deducted from one account without being added to the other, leaving the database inconsistent.
+
+
+
+
+
+Q57.
+
+
+UPDATE accounts SET balance = balance - 500 WHERE account_id = 1;
+
+
+UPDATE accounts SET balance = balance + 500 WHERE account_id = 2;
+
+
+COMMIT;
+
+
+
+
+
+
+Q58.
+
+Approach:
+
+SELECT e.employee_name, e.salary, e.department_id
+FROM employees e
+WHERE e.salary > (
+    SELECT AVG(salary)
+    FROM employees
+    WHERE department_id = e.department_id
+);
+
+
+
+
+
+Q59.
+
+Key Relationships:
+
+Departments to Doctors: One-to-Many (one department has many doctors).
+
+Doctors & Patients to Appointments: One-to-Many from each (one doctor and one patient can have many appointments).
+
+Appointments to Prescriptions: One-to-One or One-to-Many (an appointment produces a prescription).
+
+Junction Table: Needed between Prescriptions and Medicines (Prescription_Medicines) because a prescription can include many medicines and each medicine can appear in many prescriptions (Many-to-Many), storing extra attributes like dosage and duration.
+
+Role of Keys: Primary Keys uniquely identify each record in its table (e.g., doctor_id, patient_id), while Foreign Keys reference those primary keys in related tables to link records together and enforce referential integrity.
+
+
+
+
+
+
+Q60.
+
+Answer: C
+
+
+
+
+
+Q61.
+
+Answer: B
+
+
+
+
+
+Q62.
+
+Browser: Sends an HTTP request (GET/POST) to a specific URL.
+
+Web Server / Container (e.g., Tomcat): Receives the request, creates HttpServletRequest and HttpServletResponse objects, maps the URL to the right Servlet, and invokes its service() method (which calls doGet() or doPost()).
+
+Servlet: Processes the request, interacts with services/database if needed, and writes the output (HTML/JSON) or forwards to a JSP via the response object.
+
+Response: The container packages the HttpServletResponse into a standard HTTP response and sends it back to the browser to render.
+
+
+
+
+
+Q63.
+
+Answer: C
+
+
+
+
+
+
+
+Q64.
+
+Answer: False.
+
+Explanation: The container normally creates only one single instance of a Servlet and handles multiple concurrent requests using a pool of separate threads sharing that same instance. Because all threads share the same object, instance variables are not thread-safe.
+
+
+
+
+
+
+
+
+Q65.
+
+Race condition: Since a single Servlet instance is shared across multiple threads, if User A's request sets the instance field and User B's request arrives before User A finishes, User B overwrites the field—causing User A to see User B's name.
+
+Safer alternative: Store request-specific data in local variables inside doGet() (which are thread-safe on each thread's stack), or store them as request attributes (request.setAttribute("userName", name)) or in HttpSession.
+
+
+
+
+
+
+Q66.
+
+Answer: C
+
+
+
+
+
+
+
+
+
+
+Q67.
+
+GET: Appends form data to the URL as a query string (?key=value). It has length limits, is visible in the browser address bar, and is suited for reading/searching data (idempotent operations).
+
+POST: Sends form data inside the HTTP request body. It has no size limit, keeps data out of the URL, and is suited for creating/updating data or sending sensitive information (like passwords).
+
+
+
+
+
+
+Q68.
+
+@WebServlet("/students")
+public class StudentServlet extends HttpServlet {
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        String id = request.getParameter("id");
+    }
+}
+
+
+
+
+
+
+Q69.
+
+Answer: B
+
+
+
+
+
+
+
+
+
+
+Q70.
+
+RequestDispatcher.forward(): Happens internally on the server side. The browser does not make a new request (URL stays the same), and all request attributes are preserved and shared with the target resource.
+
+response.sendRedirect(): Tells the browser to make a brand-new HTTP request to a new URL. Because it is a new request, previous request attributes are lost and the browser URL changes.
+
+
+
+
+
+
+
+Q71.
+
+Fix: Set the response character encoding and content type to UTF-8 before calling response.getWriter():
+
+response.setContentType("text/html; charset=UTF-8");
+response.setCharacterEncoding("UTF-8");
+PrintWriter out = response.getWriter();
+
+
+
+
+
+
+
+
+Q72.
+
+Answer: D
+
+
+
+
+
+
+
+
+
+Q73.
+
+ServletConfig vs ServletContext:
+
+ServletConfig is specific to a single servlet and stores its local initialization parameters.
+
+ServletContext is shared across the entire web application (all servlets and JSPs) and holds global settings.
+
+When to use:
+
+Use init-param for settings needed by only one servlet (e.g., a specific upload path or email template for that servlet).
+
+Use context-param for global configuration shared by the whole app (e.g., database driver/URL or app-wide admin email).
+
+
+
+
+
+
+
+
+
+Q74.
+
+request.setAttribute("students", studentList);
+request.getRequestDispatcher("/WEB-INF/views/students.jsp").forward(request, response);
+
+
+
+
+
+Q75.
+
+Answer: A
+
+
+
+
+
+
+
+
+Q76.
+
+Why it violates MVC: In MVC, the JSP is strictly a View layer responsible only for displaying data. Putting database connections and SQL queries inside a JSP mixes presentation with data access, making the code messy, insecure, and hard to maintain.
+
+Correct layers:
+
+DAO (Data Access Object): Opens the database connection and runs the SQL query.
+
+Service: Handles business logic and calls the DAO.
+
+Servlet (Controller): Calls the Service, attaches the result as a request attribute, and forwards to the JSP.
+
+
+
+
+
+
+
+
+Q77.
+
+MVC Responsibilities:
+
+Model: Represents application data, business logic, and database access (Entities, Service, DAO).
+
+View: Displays the data to the user as HTML (JSP using EL/JSTL).
+
+Controller: Receives HTTP requests, coordinates with the Model, and selects the View (Servlet).
+
+Request Trace:
+
+Browser sends an HTTP request to a Servlet URL.
+
+Controller (Servlet) reads request parameters and calls the Service layer.
+
+Service applies business rules and calls the DAO to fetch data from the database.
+
+Controller stores the returned data in request attributes (request.setAttribute(...)) and forwards to the JSP.
+
+JSP (View) reads the request attributes using EL/JSTL, renders the HTML, and sends the response back to the browser.
+
+
+
+
+
+
+
+
+
+
+Q78.
+
+Verify Credentials: In the login Servlet's doPost(), read username and password from request.getParameter() and validate them against the database via the Service/DAO layer.
+
+Store in Session: If valid, get or create a session and store the authenticated user object:
+
+HttpSession session = request.getSession(true);
+session.setAttribute("currentUser", user);
+response.sendRedirect("dashboard.jsp");
+
+Handle Logout: In the logout Servlet, invalidate the session to clear all stored user data and redirect to the login page:
+
+HttpSession session = request.getSession(false);
+if (session != null) {
+    session.invalidate();
+}
+response.sendRedirect("login.jsp");
+
+
+
+
+
+
+Q79.
+
+Why it is expensive: Opening a new database connection requires network handshakes, authentication, and memory allocation on both the app and database servers. Doing this per request slows down responses and can exhaust database connection limits under heavy traffic.
+
+How DataSource, Connection Pool, and JNDI solve it:
+
+Connection Pool: Creates and keeps a set of open, reusable database connections ready in memory. When a request needs a connection, it borrows one from the pool and returns it when finished instead of closing it.
+
+Tomcat DataSource: Configured in Tomcat (context.xml) to manage the connection pool, database credentials, and pool limits centrally.
+
+JNDI Lookup: Allows the DAO layer to look up and obtain the DataSource by a logical name (e.g., java:comp/env/jdbc/StudentDB) without hardcoding connection details in Java code.
+
+
+
+
+
+
+
+Q80.
+
+Security Weaknesses:
+
+Plain-text passwords: If the database is leaked or accessed by an insider, all user passwords are immediately exposed.
+
+SQL Injection: Concatenating user input directly into SQL strings allows attackers to inject malicious SQL commands and bypass authentication or steal/delete data.
+
+Corrections:
+
+Password Hashing with Salt: Generate a unique random salt per user and hash the password + salt using a strong one-way hashing algorithm (such as BCrypt or SHA-256 with salt), then store the salt and hash in the database instead of the plain password.
+
+PreparedStatement: Use parameterized queries (? placeholders) via PreparedStatement and bind inputs with setString(...) so user input is treated strictly as data, never as executable SQL code.
+
+
+
+
+
+
+
+
