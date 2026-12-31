@@ -1,0 +1,31 @@
+SELECT d.department_name, e.employee_name
+FROM employees e
+RIGHT OUTER JOIN departments d ON e.department_id = d.department_id;
+
+SELECT o.order_id, o.order_date, c.customer_name
+FROM orders o
+RIGHT JOIN customers c ON o.customer_id = c.customer_id;
+
+SELECT c.course_name, e.student_id
+FROM enrollments e
+RIGHT JOIN courses c ON e.course_id = c.course_id;
+
+SELECT p.project_name, e.employee_name
+FROM employees e
+RIGHT OUTER JOIN projects p ON e.project_id = p.project_id;
+
+SELECT pm.method_name, t.transaction_id, t.amount
+FROM transactions t
+RIGHT JOIN payment_methods pm ON t.method_id = pm.method_id;
+
+SELECT a.author_name, b.book_title
+FROM books b
+RIGHT OUTER JOIN authors a ON b.author_id = a.author_id;
+
+SELECT c.category_name, p.product_name
+FROM products p
+RIGHT JOIN categories c ON p.category_id = c.category_id;
+
+SELECT s.student_name, d.room_number
+FROM students s
+RIGHT OUTER JOIN dorm_rooms d ON s.room_id = d.room_id;
